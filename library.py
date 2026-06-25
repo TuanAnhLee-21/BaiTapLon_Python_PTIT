@@ -41,7 +41,7 @@ class Library:
             id = input("Nhập mã sách: ").strip()
             if not id:
                 print("Mã sách không được để trống!")
-            elif any(b.id == id for b in self.books):
+            elif any(b.id.lower() == id.lower() for b in self.books):
                 print("Mã sách đã tồn tại!")
             else:
                 break
@@ -122,7 +122,7 @@ class Library:
             id = input("Mã sinh viên: ").strip()
             if not id:
                 print("Mã sinh viên không được để trống!")
-            elif any(s.id == id for s in self.students):
+            elif any(s.id.lower() == id.lower() for s in self.students):
                 print("Mã sinh viên đã tồn tại!")
             else:
                 break
